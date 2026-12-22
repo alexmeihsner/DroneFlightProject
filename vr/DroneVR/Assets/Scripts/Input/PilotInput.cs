@@ -10,7 +10,7 @@ namespace DroneVR
     public sealed class PilotInput : IDisposable
     {
         readonly InputActionMap map = new InputActionMap("Pilot");
-        readonly InputAction leftStick, rightStick, leftGrip, rightGrip, kill;
+        readonly InputAction leftStick, rightStick, leftGrip, rightGrip, kill, simulation, realDrone, menu, swapViews;
 
         public PilotInput()
         {
@@ -19,6 +19,10 @@ namespace DroneVR
             leftGrip = Button("LeftGrip", "<XRController>{LeftHand}/gripPressed", "space");
             rightGrip = Button("RightGrip", "<XRController>{RightHand}/gripPressed", "space");
             kill = Button("Kill", "<XRController>{RightHand}/secondaryButton", "k"); // B button
+            simulation = Button("Simulation", "<XRController>{LeftHand}/primaryButton", "1"); // X button
+            realDrone = Button("RealDrone", "<XRController>{LeftHand}/secondaryButton", "2"); // Y button
+            menu = Button("Menu", "<XRController>{LeftHand}/menu", "m");
+            swapViews = Button("SwapViews", "<XRController>{RightHand}/primaryButton", "v"); // A button
             map.Enable();
         }
 
@@ -26,6 +30,11 @@ namespace DroneVR
         public bool Available =>
             (XRController.leftHand != null && XRController.rightHand != null)
             || (Application.isEditor && Keyboard.current != null);
+
+        public bool SimulationPressed => simulation.WasPressedThisFrame();
+        public bool RealDronePressed => realDrone.WasPressedThisFrame();
+        public bool MenuPressed => menu.WasPressedThisFrame();
+        public bool SwapViewsPressed => swapViews.WasPressedThisFrame();
 
         public PilotInputState Read()
         {

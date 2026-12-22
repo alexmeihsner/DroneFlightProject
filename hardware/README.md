@@ -1,6 +1,7 @@
 # Hardware
 
 - `cad/` - frame models and exports
+- `convert_for_vr.py` - turns the CAD assembly into the model shown in the VR app
 - `electronics/` - schematics, wiring, pinout
 
 ## Parts list

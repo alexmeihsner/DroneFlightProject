@@ -4,5 +4,10 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
-  m_configObjects: {}
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Flight.unity
+    guid: d2015920a2f5d46a1b726b540d1f0eb5
+  m_configObjects:
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: c0970ec81ec034a0fb19363042e953ae, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: ed7ce74b66e964acda3ca9d6ae4adee3, type: 2}

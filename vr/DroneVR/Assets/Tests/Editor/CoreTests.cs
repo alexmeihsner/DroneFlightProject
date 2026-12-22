@@ -112,6 +112,17 @@ public class FlightTests
     }
 
     [Test]
+    public void ArmingWithStickRaisedDoesNotLaunchUntilItIsRecentered()
+    {
+        Assert.AreEqual(0f, Fly(2f, new PilotInputState { ArmHeld = true, LeftY = 1f }).Throttle);
+        Assert.AreEqual(DroneState.Armed, drone.State);
+        Assert.AreEqual(0f, drone.Y);
+        Fly(0.1f);
+        Assert.Greater(Fly(1f, new PilotInputState { LeftY = 1f }).Throttle, 0f);
+        Assert.Greater(drone.Y, 0f);
+    }
+
+    [Test]
     public void SticksMoveTheDroneTheRightWay()
     {
         ArmAndClimb();

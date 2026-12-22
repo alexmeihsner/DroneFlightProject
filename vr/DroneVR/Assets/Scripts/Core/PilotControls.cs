@@ -33,7 +33,7 @@ namespace DroneVR.Core
 
         readonly ControlSettings settings;
         float armHeldFor, killHeldFor, killTimeLeft, armedFor;
-        bool armGestureUsed, droneConfirmedArm;
+        bool armGestureUsed, droneConfirmedArm, readyToLaunch;
 
         public PilotControls(ControlSettings settings) => this.settings = settings;
 
@@ -41,7 +41,8 @@ namespace DroneVR.Core
 
         /// <summary>
         /// Quest sticks spring back to center, which means hover throttle. To stop the motors
-        /// spinning up on arming, throttle stays at 0 until the pilot first pushes the stick up.
+        /// spinning up on arming, throttle stays at 0 until the pilot pushes the stick up. If it was
+        /// already up while arming, it must come back to center first.
         /// </summary>
         public bool Launched { get; private set; }
 
@@ -52,7 +53,11 @@ namespace DroneVR.Core
             UpdateArm(input.ArmHeld, droneState, dt);
 
             float climb = Shape(input.LeftY);
-            if (ArmRequested && droneState == DroneState.Armed && climb > 0.1f) Launched = true;
+            if (ArmRequested && droneState == DroneState.Armed)
+            {
+                if (climb <= 0f) readyToLaunch = true;
+                else if (readyToLaunch && climb > 0.1f) Launched = true;
+            }
 
             var command = new PilotCommand
             {
@@ -98,7 +103,7 @@ namespace DroneVR.Core
 
         void ClearArm()
         {
-            ArmRequested = Launched = droneConfirmedArm = false;
+            ArmRequested = Launched = droneConfirmedArm = readyToLaunch = false;
             armedFor = 0f;
             armGestureUsed = true; // the pilot must let go and hold again
         }

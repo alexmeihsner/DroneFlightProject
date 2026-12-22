@@ -1,0 +1,4 @@
+PropellerCCW -0.08200 -0.08200
+PropellerCCW 0.08200 0.08200
+PropellerCW -0.08200 0.08200
+PropellerCW 0.08200 -0.08200
