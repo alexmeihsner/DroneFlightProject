@@ -1,0 +1,6 @@
+{
+    "name": "DroneVR.Core",
+    "rootNamespace": "DroneVR.Core",
+    "references": [],
+    "noEngineReferences": true
+}

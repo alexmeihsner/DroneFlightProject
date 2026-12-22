@@ -1,0 +1,5 @@
+{
+    "name": "DroneVR",
+    "rootNamespace": "DroneVR",
+    "references": ["DroneVR.Core", "Unity.InputSystem"]
+}

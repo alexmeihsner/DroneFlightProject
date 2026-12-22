@@ -1,0 +1,16 @@
+{
+    "name": "DroneVR.Editor",
+    "rootNamespace": "DroneVR.Editor",
+    "references": [
+        "DroneVR",
+        "DroneVR.Core",
+        "Unity.InputSystem",
+        "Unity.XR.CoreUtils",
+        "Unity.XR.Management",
+        "Unity.XR.Management.Editor",
+        "Unity.XR.OpenXR",
+        "Unity.XR.OpenXR.Editor",
+        "Unity.XR.OpenXR.Features.MetaQuestSupport"
+    ],
+    "includePlatforms": ["Editor"]
+}

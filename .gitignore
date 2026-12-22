@@ -1,0 +1,29 @@
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# PlatformIO
+.pio/
+
+# Unity
+/vr/*/[Ll]ibrary/
+/vr/*/[Tt]emp/
+/vr/*/[Oo]bj/
+/vr/*/[Bb]uild/
+/vr/*/[Bb]uilds/
+/vr/*/[Ll]ogs/
+/vr/*/[Uu]ser[Ss]ettings/
+/vr/*/*.csproj
+/vr/*/*.sln
+*.apk
+*.aab
+
+# Secrets
+.env
+secrets.h
